@@ -12,14 +12,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
-      - name: Build APK
-        run: |
-          ZIP=$(ls *.zip | grep '(2)' || echo Neshane-android.zip)
-          echo "Building from $ZIP"
-          unzip -q -o "$ZIP"
-          cd Neshane
-          gradle assembleDebug
+      - run: unzip -q -o QRScan-v3*.zip && cd Neshane && gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: qrscan-apk
+          name: qrscan-v3
           path: Neshane/app/build/outputs/apk/debug/*.apk
